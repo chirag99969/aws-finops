@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chirag Gulati — FinOps &amp; AI-Driven AWS Cost Optimization</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --green: #3fb950;
+    --green-dim: #1a4a25;
+    --blue: #58a6ff;
+    --blue-dim: #0d2744;
+    --yellow: #d29922;
+    --yellow-dim: #3d2f00;
+    --red: #f85149;
+    --red-dim: #3d0f0a;
+    --purple: #bc8cff;
+    --purple-dim: #2d1f5e;
+    --orange: #ffa657;
+    --accent: #238636;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #0d2744 50%, #1a4a25 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 24px 48px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero .subtitle {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 660px;
+    margin: 0 auto 36px;
+  }
+  .hero-quote {
+    display: inline-block;
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 22px;
+    font-style: italic;
+    color: var(--blue);
+    font-size: 16px;
+    max-width: 700px;
+  }
+
+  /* ─── KPI STRIP ─── */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi-card {
+    background: var(--surface);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .kpi-card .num {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .kpi-card .label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .green { color: var(--green); }
+  .blue  { color: var(--blue); }
+  .yellow{ color: var(--yellow); }
+  .purple{ color: var(--purple); }
+  .orange{ color: var(--orange); }
+  .red   { color: var(--red); }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .section-title { font-size: 24px; font-weight: 700; }
+  .section-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card-muted { color: var(--muted); font-size: 13px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 768px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+
+  /* ─── TABLES ─── */
+  .tbl-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--surface2);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .total-row td { background: var(--surface2); font-weight: 700; border-top: 2px solid var(--border); }
+
+  /* ─── BADGES ─── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+  }
+  .badge-green  { background: var(--green-dim);  color: var(--green); }
+  .badge-blue   { background: var(--blue-dim);   color: var(--blue); }
+  .badge-yellow { background: var(--yellow-dim); color: var(--yellow); }
+  .badge-red    { background: var(--red-dim);    color: var(--red); }
+  .badge-purple { background: var(--purple-dim); color: var(--purple); }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-row { margin-bottom: 14px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 6px; bottom: 6px;
+    width: 2px;
+    background: var(--border);
+  }
+  .tl-item { position: relative; margin-bottom: 24px; }
+  .tl-dot {
+    position: absolute;
+    left: -24px;
+    top: 5px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    z-index: 1;
+  }
+  .tl-dot.done { background: var(--green); border-color: var(--green); }
+  .tl-dot.active { background: var(--blue); border-color: var(--blue); }
+  .tl-head { font-weight: 700; font-size: 14px; }
+  .tl-body { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+  /* ─── CODE BLOCK ─── */
+  .code-block {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    overflow-x: auto;
+    color: #e6edf3;
+  }
+  .code-block .cmt { color: var(--muted); }
+  .code-block .kw  { color: var(--purple); }
+  .code-block .str { color: var(--green); }
+  .code-block .num { color: var(--orange); }
+  .code-block .hi  { color: var(--blue); }
+
+  /* ─── COMPARISON ─── */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .compare-head {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .compare-head.before { background: var(--red-dim); color: var(--red); }
+  .compare-head.after  { background: var(--green-dim); color: var(--green); }
+  .compare-body { padding: 16px 20px; }
+  .compare-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .compare-item:last-child { border-bottom: none; }
+  .compare-val { font-weight: 700; }
+
+  /* ─── SAVINGS COUNTER ─── */
+  .savings-hero {
+    background: linear-gradient(135deg, var(--green-dim), var(--blue-dim));
+    border: 1px solid var(--green);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .savings-hero .big { font-size: 64px; font-weight: 900; color: var(--green); line-height: 1; }
+  .savings-hero .sub { color: var(--muted); font-size: 16px; margin-top: 8px; }
+  .savings-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .savings-item {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .savings-item .sv { font-size: 26px; font-weight: 800; color: var(--green); }
+  .savings-item .sl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ─── INSIGHT BOX ─── */
+  .insight {
+    background: var(--blue-dim);
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .insight strong { color: var(--blue); }
+
+  /* ─── CHIP LIST ─── */
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: monospace;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* ─── REGION HEATMAP ─── */
+  .heatmap { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .hm-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .hm-region { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .hm-num { font-size: 22px; font-weight: 800; }
+  .hm-label { font-size: 11px; color: var(--muted); }
+  .hm-bar { height: 4px; border-radius: 2px; margin-top: 8px; }
+
+  .tag { display:inline-block; background:var(--surface2); border:1px solid var(--border); border-radius:4px; padding:2px 8px; font-size:11px; font-family:monospace; color:var(--muted); }
+
+  hr.section-rule { border:none; border-top:1px solid var(--border); margin: 32px 0; }
+
+  /* ─── AUTHOR HEADER ─── */
+  .author-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .author-info { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px; color: #fff; flex-shrink: 0;
+  }
+  .author-name { font-weight: 700; font-size: 15px; }
+  .author-title { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .author-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .author-link {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--blue); text-decoration: none;
+    font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border); border-radius: 6px;
+    padding: 5px 12px;
+    transition: border-color 0.2s;
+  }
+  .author-link:hover { border-color: var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ AUTHOR BAR ═══════════════ -->
+<div class="author-bar">
+  <div class="author-info">
+    <div class="author-avatar">CG</div>
+    <div>
+      <div class="author-name">Chirag Gulati</div>
+      <div class="author-title">Cloud Infrastructure &amp; FinOps Engineer · AI-Driven Operations</div>
+    </div>
+  </div>
+  <div class="author-links">
+    <a class="author-link" href="https://www.linkedin.com/in/chirag-gulati" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      linkedin.com/in/chirag-gulati
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<div class="hero">
+  <div class="hero-badge">FinOps · Cloud Infrastructure · AI-Driven Operations</div>
+  <h1>How I Drove <span>$104K+</span> in AWS<br>Annual Cost Savings Using AI</h1>
+  <p class="subtitle">A hands-on portfolio by <strong>Chirag Gulati</strong> — demonstrating how I leveraged an AI coding agent to accelerate cloud waste identification, infrastructure analysis, and governance at scale.</p>
+  <div class="hero-quote">"I used AI not as a replacement for engineering judgment, but as a force multiplier — compressing weeks of analysis into hours while uncovering insights that manual processes would have missed entirely."</div>
+</div>
+
+<!-- ═══════════════ KPI STRIP ═══════════════ -->
+<div class="kpi-strip">
+  <div class="kpi-card"><div class="num green">$104K+</div><div class="label">Annual Savings<br>Identified</div></div>
+  <div class="kpi-card"><div class="num green">$33,264</div><div class="label">Annual Savings<br>Already Realized</div></div>
+  <div class="kpi-card"><div class="num blue">$92.40</div><div class="label">Daily Savings<br>Running Now</div></div>
+  <div class="kpi-card"><div class="num yellow">97.4%</div><div class="label">EC2 Compliance<br>(was 73.9%)</div></div>
+  <div class="kpi-card"><div class="num purple">212</div><div class="label">Stale TGW<br>Attachments Found</div></div>
+  <div class="kpi-card"><div class="num orange">1,470+</div><div class="label">Empty VPCs<br>Identified</div></div>
+  <div class="kpi-card"><div class="num red">40</div><div class="label">Zombie VPN<br>Connections Found</div></div>
+  <div class="kpi-card"><div class="num blue">20</div><div class="label">AWS Regions<br>Audited</div></div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════ SECTION 1 — OVERVIEW ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">🎯</div>
+    <div>
+      <div class="section-title">The Challenge</div>
+      <div class="section-sub">An AWS estate spanning 20+ regions with no systematic ownership or waste tracking</div>
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-head before">❌ Before — Manual Process</div>
+      <div class="compare-body">
+        <div class="compare-item"><span>Full EC2 audit (20 regions)</span><span class="compare-val red">3–5 days</span></div>
+        <div class="compare-item"><span>VPC/VPN/TGW analysis</span><span class="compare-val red">1–2 weeks</span></div>
+        <div class="compare-item"><span>Owner identification</span><span class="compare-val red">1 week (CMDB)</span></div>
+        <div class="compare-item"><span>Script generation</span><span class="compare-val red">1 week</span></div>
+        <div class="compare-item"><span>Documentation</span><span class="compare-val red">2 days</span></div>
+        <div class="compare-item"><span>Coverage</span><span class="compare-val red">~60%</span></div>
+        <div class="compare-item" style="border-top:2px solid var(--border)"><span>Total effort</span><span class="compare-val red">4–6 engineer-weeks</span></div>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-head after">✅ My Approach — AI-Augmented</div>
+      <div class="compare-body">
+        <div class="compare-item"><span>Full EC2 audit (20 regions)</span><span class="compare-val green">45 minutes</span></div>
+        <div class="compare-item"><span>VPC/VPN/TGW analysis</span><span class="compare-val green">3 hours</span></div>
+        <div class="compare-item"><span>Owner identification</span><span class="compare-val green">Same session</span></div>
+        <div class="compare-item"><span>Script generation</span><span class="compare-val green">Same session</span></div>
+        <div class="compare-item"><span>Documentation</span><span class="compare-val green">Minutes (auto-publish)</span></div>
+        <div class="compare-item"><span>Coverage</span><span class="compare-val green">100%</span></div>
+        <div class="compare-item" style="border-top:2px solid var(--border)"><span>Total effort</span><span class="compare-val green">&lt; 1 day · 1 engineer</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight" style="margin-top:20px">
+    <strong>Chirag's approach — 40× faster.</strong> By directing an AI coding agent with precise engineering intent, I completed in a single sprint what would have taken a team 4–6 weeks. The key was knowing <em>what to ask</em>, <em>how to validate</em>, and <em>when to go deeper</em> — the engineering judgment that transforms raw AWS data into actionable outcomes.
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 2 — EC2 COMPLIANCE ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">🏷️</div>
+    <div>
+      <div class="section-title">EC2 Ownership &amp; Tag Compliance</div>
+      <div class="section-sub">Identifying unowned instances across 862 EC2s in 20 regions</div>
+    </div>
+  </div>
+
+  <div class="grid3" style="margin-bottom:28px">
+    <div class="card" style="border-color:var(--green)">
+      <div class="card-muted">Compliance Rate</div>
+      <div style="font-size:40px;font-weight:900;color:var(--green);line-height:1.1">97.4%</div>
+      <div class="card-muted" style="margin-top:4px">↑ from 73.9% (+23.5 pts)</div>
+    </div>
+    <div class="card" style="border-color:var(--blue)">
+      <div class="card-muted">Non-Compliant Terminated</div>
+      <div style="font-size:40px;font-weight:900;color:var(--blue);line-height:1.1">217</div>
+      <div class="card-muted" style="margin-top:4px">instances removed</div>
+    </div>
+    <div class="card" style="border-color:var(--yellow)">
+      <div class="card-muted">Self-Remediated by Owners</div>
+      <div style="font-size:40px;font-weight:900;color:var(--yellow);line-height:1.1">38</div>
+      <div class="card-muted" style="margin-top:4px">owners added tags voluntarily</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-bottom:24px">
+    <table>
+      <thead><tr><th>Phase</th><th>Total EC2s</th><th>Without Email Tag</th><th>Compliance</th><th>Delta</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-cleanup (Day 1)</td><td>862</td><td><span class="badge badge-red">225</span></td><td>73.9%</td><td>—</td></tr>
+        <tr><td>Post-termination (Day 2)</td><td>693</td><td><span class="badge badge-yellow">18</span></td><td>97.4%</td><td>−169 instances, −207 non-compliant</td></tr>
+        <tr class="total-row"><td>Current</td><td>685</td><td><span class="badge badge-green">18</span></td><td><strong class="green">97.4%</strong></td><td><strong class="green">−177 net from Day 1</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-title" style="margin-bottom:12px">Top 10 Owners by Instance Count</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Role (anonymized)</th><th>Total</th><th>Running</th><th>Stopped</th><th>Regions</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Senior Infra Engineer</td><td><strong>102</strong></td><td>102</td><td>0</td><td>1</td><td></td></tr>
+        <tr><td>2</td><td>Platform Engineer</td><td><strong>37</strong></td><td>37</td><td>0</td><td>2</td><td></td></tr>
+        <tr><td>3</td><td>Perf Test Owner</td><td><strong>28</strong></td><td>0</td><td><span class="badge badge-red">28</span></td><td>1</td><td>All stopped since Jan — terminated</td></tr>
+        <tr><td>4</td><td>Test Automation Service</td><td><strong>24</strong></td><td>24</td><td>0</td><td>5</td><td></td></tr>
+        <tr><td>5</td><td>Network Engineer</td><td><strong>20</strong></td><td>20</td><td>0</td><td>2</td><td></td></tr>
+        <tr><td>6</td><td>QA Engineer</td><td><strong>18</strong></td><td>18</td><td>0</td><td>2</td><td></td></tr>
+        <tr><td>7</td><td>SRE</td><td><strong>16</strong></td><td>16</td><td>0</td><td>1</td><td></td></tr>
+        <tr><td>8</td><td>DevOps Engineer</td><td><strong>16</strong></td><td>16</td><td>0</td><td>2</td><td></td></tr>
+        <tr><td>9</td><td>Network Engineer 2</td><td><strong>13</strong></td><td>12</td><td>1</td><td>3</td><td></td></tr>
+        <tr><td>10</td><td>Platform Dev</td><td><strong>13</strong></td><td>13</td><td>0</td><td>1</td><td></td></tr>
+        <tr class="total-row"><td colspan="2">TOTAL (111 unique owners)</td><td><strong>639</strong></td><td>624</td><td>15</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="insight" style="margin-top:16px">
+    <strong>My detection approach:</strong> I designed an email regex <code style="color:var(--green)">^[a-zA-Z0-9._%+\-]+@[domain]+\.[tld]{2,}$</code> applied across <em>all</em> tag values — not just standard keys. This caught emails stored under <code>ves-io-creator-id</code>, <code>Owner</code>, and custom keys. I also built false-positive removal: partial values like <code>j.smith</code> (no domain) were identified as incomplete and excluded — a nuance a simple tag-key lookup would have missed.
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 3 — IDLE DETECTION ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <div>
+      <div class="section-title">Idle EC2 Detection — CloudWatch + CloudTrail</div>
+      <div class="section-sub">635 instances scored using 14-day metrics + last management activity</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="card-title" style="margin-bottom:16px">Idle Score Distribution</div>
+      <div class="progress-row">
+        <div class="progress-label"><span>🔴 DELETE CANDIDATE (80–100)</span><span class="red"><strong>45</strong></span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:7%;background:var(--red)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>🟠 LIKELY IDLE (60–79)</span><span class="orange"><strong>3</strong></span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:0.5%;background:var(--orange)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>🟡 LOW USAGE (40–59)</span><span class="yellow"><strong>60</strong></span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:9.5%;background:var(--yellow)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>🔵 MODERATE (20–39)</span><span class="blue"><strong>79</strong></span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:12.5%;background:var(--blue)"></div></div>
+      </div>
+      <div class="progress-row">
+        <div class="progress-label"><span>🟢 ACTIVE (0–19)</span><span class="green"><strong>448</strong></span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:70.5%;background:var(--green)"></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="card-title" style="margin-bottom:16px">Scoring Factors</div>
+      <div class="code-block">
+<span class="cmt"># Multi-factor idle score (0-100)</span>
+<span class="kw">Instance stopped</span>             <span class="num">+40 pts</span>
+<span class="kw">Stopped > 90 days</span>           <span class="num">+30 pts</span>
+<span class="kw">Stopped > 30 days</span>           <span class="num">+20 pts</span>
+<span class="kw">CPU avg < 1%</span>                <span class="num">+25 pts</span>
+<span class="kw">CPU avg < 5%</span>                <span class="num">+15 pts</span>
+<span class="kw">Network I/O near zero</span>       <span class="num">+20 pts</span>
+<span class="kw">Zero disk I/O</span>               <span class="num">+5  pts</span>
+<span class="kw">No CloudTrail activity 14d</span>  <span class="num">+10 pts</span>
+
+<span class="cmt"># Deductions for active signals</span>
+<span class="kw">CPU avg > 10%</span>               <span class="red">-20 pts</span>
+<span class="kw">Recent mgmt events</span>          <span class="red">-10 pts</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-title">Key Finding I Made — Forgotten Perf-Test Cluster</div>
+    <p style="color:var(--muted);font-size:13px;margin-top:6px">I identified a complete performance-testing environment (28 instances: BigIP nodes, SM-CE nodes, client/server VMs) that had been stopped since January and forgotten. All instances scored 100. The entire cluster — costing ~$200/month in EBS storage alone — was identified, owner-notified, and terminated. Without automated scoring, this cluster would have continued accumulating charges indefinitely.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 4 — TGW ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">🔗</div>
+    <div>
+      <div class="section-title">Transit Gateway Attachment Waste</div>
+      <div class="section-sub">$87,264/yr in attachments carrying zero traffic — identified via CloudWatch</div>
+    </div>
+  </div>
+
+  <div class="savings-hero">
+    <div class="big">$87,264</div>
+    <div class="sub">Annual waste from 212 stale TGW attachments across 10 regions</div>
+    <div class="savings-row">
+      <div class="savings-item"><div class="sv">212</div><div class="sl">Stale attachments found</div></div>
+      <div class="savings-item"><div class="sv">$36</div><div class="sl">Cost per attachment / month</div></div>
+      <div class="savings-item"><div class="sv">$7,272</div><div class="sl">Monthly waste</div></div>
+      <div class="savings-item"><div class="sv">55 → 0</div><div class="sl">Region A already cleaned</div></div>
+    </div>
+  </div>
+
+  <div class="insight" style="margin-bottom:20px">
+    <strong>My key discovery — The Zombie VPN:</strong> VPN connections showed 72MB of traffic over 14 days — suggesting active use to any casual observer. I went deeper: checking the TGW attachment metric (AWS/TransitGateway BytesIn) revealed only 96 bytes of actual transit traffic. The 72MB was BGP keepalive + IKE/DPD probes at ~444KB/day — a constant fingerprint, not application data. <em>Tunnels UP, BGP running, but nobody routing real traffic. $36/month per connection for nothing.</em> This insight alone saved $792/month in one region.
+  </div>
+
+  <div class="heatmap">
+    <div class="hm-cell"><div class="hm-region">Region A · EU</div><div class="hm-num green">55</div><div class="hm-label">stale · $1,980/mo</div><div class="hm-bar" style="background:var(--green);width:100%"></div><div style="margin-top:6px"><span class="badge badge-green">✅ CLEANED</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region B · US-E</div><div class="hm-num yellow">47</div><div class="hm-label">stale · $1,692/mo</div><div class="hm-bar" style="background:var(--yellow);width:85%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region C · US-E</div><div class="hm-num yellow">27</div><div class="hm-label">stale · $972/mo</div><div class="hm-bar" style="background:var(--yellow);width:49%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region D · SA</div><div class="hm-num yellow">16</div><div class="hm-label">stale · $576/mo</div><div class="hm-bar" style="background:var(--yellow);width:29%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region E · AP</div><div class="hm-num orange">13</div><div class="hm-label">stale · $468/mo</div><div class="hm-bar" style="background:var(--orange);width:24%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region F · EU-W</div><div class="hm-num orange">9</div><div class="hm-label">stale · $324/mo</div><div class="hm-bar" style="background:var(--orange);width:16%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region G · EU-W</div><div class="hm-num orange">9</div><div class="hm-label">stale · $324/mo</div><div class="hm-bar" style="background:var(--orange);width:16%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region H · AP-SE</div><div class="hm-num orange">9</div><div class="hm-label">stale · $324/mo</div><div class="hm-bar" style="background:var(--orange);width:16%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region I · US-W</div><div class="hm-num orange">9</div><div class="hm-label">stale · $324/mo</div><div class="hm-bar" style="background:var(--orange);width:16%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+    <div class="hm-cell"><div class="hm-region">Region J · AP-SE</div><div class="hm-num orange">8</div><div class="hm-label">stale · $288/mo</div><div class="hm-bar" style="background:var(--orange);width:15%"></div><div style="margin-top:6px"><span class="badge badge-yellow">PENDING</span></div></div>
+  </div>
+
+  <hr class="section-rule"/>
+
+  <div class="card-title" style="margin-bottom:12px">How I Detected Stale TGW Attachments</div>
+  <div class="code-block">
+<span class="cmt"># CloudWatch query — AWS/TransitGateway namespace</span>
+<span class="cmt"># Dimensions: TransitGateway + TransitGatewayAttachment</span>
+<span class="hi">BytesIn</span>  (14-day total)  = <span class="num">0</span>    <span class="cmt">← zero transit traffic</span>
+<span class="hi">BytesOut</span> (14-day total)  = <span class="num">0</span>    <span class="cmt">← zero transit traffic</span>
+
+<span class="cmt"># But VPN metric showed activity...</span>
+<span class="hi">TunnelDataIn</span>  (14-day)   = <span class="num">72 MB</span>  <span class="cmt">← BGP keepalives ONLY</span>
+<span class="hi">TunnelDataOut</span> (14-day)   = <span class="num">65 MB</span>  <span class="cmt">← IKE/DPD probes ONLY</span>
+
+<span class="cmt"># Pattern: ~444 KB/day constant = IKE/DPD fingerprint</span>
+<span class="cmt"># Real VPNs in use show GB-scale TGW transit traffic</span>
+<span class="kw">Verdict:</span> <span class="str">"Zombie VPN — tunnels alive, nobody using them"</span>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 5 — VPC CLEANUP ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">🏗️</div>
+    <div>
+      <div class="section-title">VPC &amp; Network Resource Cleanup</div>
+      <div class="section-sub">1,470+ empty VPCs identified using confidence scoring across 10 regions</div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="card-title">VPC Confidence Score Algorithm</div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><span>EC2 instances present</span><span class="red">−40 pts</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><span>RDS databases present</span><span class="red">−40 pts</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><span>Load Balancers present</span><span class="red">−30 pts</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><span>Active ENIs (non-available)</span><span class="red">−20 pts</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><span>TGW attachments</span><span class="red">−20 pts</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px"><span>NAT Gateways</span><span class="red">−10 pts</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span>Default VPC flag</span><span class="red">−30 pts</span></div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted)">Score 80–100 = DELETE · 60–79 = REVIEW · &lt;40 = ACTIVE</div>
+      </div>
+    </div>
+    <div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Region</th><th>Total VPCs</th><th>Empty (Score 80+)</th><th>Stale (60–79)</th></tr></thead>
+          <tbody>
+            <tr><td>Region A · EU</td><td>179</td><td><strong class="green">115</strong> <span class="badge badge-green">✅ Cleaned</span></td><td>52</td></tr>
+            <tr><td>Region B · US-E</td><td>661</td><td><strong class="yellow">551</strong></td><td>—</td></tr>
+            <tr><td>Region C · US-E</td><td>329</td><td><strong class="yellow">248</strong></td><td>64</td></tr>
+            <tr><td>Region I · US-W</td><td>224</td><td><strong class="yellow">165</strong></td><td>—</td></tr>
+            <tr><td>Region J · AP-SE</td><td>173</td><td><strong class="yellow">140</strong></td><td>—</td></tr>
+            <tr><td>Region D · SA</td><td>129</td><td><strong class="yellow">85</strong></td><td>39</td></tr>
+            <tr><td>Region F · EU-W</td><td>42</td><td><strong class="yellow">27</strong></td><td>11</td></tr>
+            <tr class="total-row"><td>TOTAL</td><td>1,737</td><td><strong>1,331</strong></td><td>166</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="insight" style="margin-top:12px;font-size:12px">
+        <strong>Region A (EU) cleanup cascade:</strong> Deleting 115 VPCs also eliminated 163 security groups (291→128), 22 VPN connections, 55 TGW attachments — all handled by a single dependency-aware script.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 6 — REALIZED SAVINGS ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">💰</div>
+    <div>
+      <div class="section-title">Cost Savings Rollup</div>
+      <div class="section-sub">Already realized + identified across all primary regions</div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:24px">
+    <div class="card" style="border-color:var(--green)">
+      <div class="card-muted">✅ ALREADY REALIZED</div>
+      <div style="font-size:52px;font-weight:900;color:var(--green);line-height:1.1;margin:8px 0">$33,264</div>
+      <div class="card-muted">per year · from Region A cleanup</div>
+      <div style="margin-top:12px;font-size:13px">
+        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)"><span>Monthly</span><span class="green">$2,772</span></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)"><span>Daily</span><span class="green">$92.40</span></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span>Since cleanup (5 days)</span><span class="green">~$462</span></div>
+      </div>
+    </div>
+    <div class="card" style="border-color:var(--yellow)">
+      <div class="card-muted">🎯 IDENTIFIED (PENDING)</div>
+      <div style="font-size:52px;font-weight:900;color:var(--yellow);line-height:1.1;margin:8px 0">$71,280</div>
+      <div class="card-muted">per year · across 9 more regions</div>
+      <div style="margin-top:12px;font-size:13px">
+        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)"><span>Monthly</span><span class="yellow">$5,940</span></div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0"><span>Regions</span><span class="yellow">9 more to clean</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Region</th><th>TGW Stale</th><th>VPN Stale</th><th>Empty VPCs</th><th>Monthly Savings</th><th>Annual Savings</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Region A · EU</td><td>55</td><td>22</td><td>115</td><td class="green"><strong>$2,772</strong></td><td class="green"><strong>$33,264</strong></td><td><span class="badge badge-green">✅ DONE</span></td></tr>
+        <tr><td>Region B · US-E</td><td>47</td><td>0</td><td>551</td><td>$1,692</td><td>$20,304</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+        <tr><td>Region C · US-E</td><td>27</td><td>7</td><td>248</td><td>$1,224</td><td>$14,688</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+        <tr><td>Region D · SA</td><td>16</td><td>8</td><td>85</td><td>$864</td><td>$10,368</td><td><span class="badge badge-blue">Runbook Ready</span></td></tr>
+        <tr><td>Region E · AP-S</td><td>13</td><td>0</td><td>56</td><td>$468</td><td>$5,616</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+        <tr><td>Region F · EU-W</td><td>9</td><td>3</td><td>27</td><td>$432</td><td>$5,184</td><td><span class="badge badge-blue">Runbook Ready</span></td></tr>
+        <tr><td>Region G · EU-W</td><td>9</td><td>0</td><td>55</td><td>$324</td><td>$3,888</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+        <tr><td>Region H · AP-SE</td><td>9</td><td>0</td><td>28</td><td>$324</td><td>$3,888</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+        <tr><td>Region I · US-W</td><td>9</td><td>0</td><td>165</td><td>$324</td><td>$3,888</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+        <tr><td>Region J · AP-SE</td><td>8</td><td>0</td><td>140</td><td>$288</td><td>$3,456</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+        <tr class="total-row"><td><strong>GRAND TOTAL</strong></td><td><strong>212</strong></td><td><strong>40</strong></td><td><strong>1,470+</strong></td><td><strong class="green">$8,712/mo</strong></td><td><strong class="green">$104,544/yr</strong></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 7 — AUTOMATION ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">🛠️</div>
+    <div>
+      <div class="section-title">Automation Delivered</div>
+      <div class="section-sub">Production-grade scripts generated in the same session as analysis</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Script</th><th>Purpose</th><th>Key Feature</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">terminate_ec2.sh</span></td><td>Terminate non-compliant EC2s</td><td>Per-instance error isolation, protection detection</td></tr>
+            <tr><td><span class="tag">delete_vpcs.sh</span></td><td>Delete empty VPCs + deps</td><td>14-step dependency chain, bash 3.x compatible</td></tr>
+            <tr><td><span class="tag">delete_tgw_attachments.sh</span></td><td>Delete stale TGW attachments</td><td>VPC vs VPN vs Connect type-aware routing</td></tr>
+            <tr><td><span class="tag">delete_vpn_connections.sh</span></td><td>Delete stale VPN connections</td><td>Auto-removes associated TGW VPN attachments</td></tr>
+            <tr><td><span class="tag">fetch_ec2_without_email.sh</span></td><td>Daily compliance scan</td><td>Scheduled 4PM IST via Python scheduler</td></tr>
+            <tr><td><span class="tag">publish_to_confluence.py</span></td><td>Auto-publish reports</td><td>Auto-detects Cloud vs Data Center API path</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card-title" style="margin-bottom:12px">Error Handling Highlights</div>
+      <div class="code-block" style="height:auto">
+<span class="cmt"># Per-instance, never fails whole region</span>
+<span class="kw">if</span> echo <span class="str">"$output"</span> | grep -q <span class="str">"OperationNotPermitted"</span>; <span class="kw">then</span>
+    log_skip <span class="str">"$id → TERMINATION PROTECTION"</span>
+    <span class="cmt"># continues to next instance</span>
+<span class="kw">fi</span>
+
+<span class="cmt"># Type-aware TGW deletion</span>
+<span class="kw">if</span> [ <span class="str">"$type"</span> = <span class="str">"vpc"</span> ]; <span class="kw">then</span>
+    delete-transit-gateway-vpc-attachment
+<span class="kw">elif</span> [ <span class="str">"$type"</span> = <span class="str">"vpn"</span> ]; <span class="kw">then</span>
+    delete-vpn-connection  <span class="cmt"># auto-removes TGW att</span>
+<span class="kw">elif</span> [ <span class="str">"$type"</span> = <span class="str">"connect"</span> ]; <span class="kw">then</span>
+    delete-transit-gateway-connect
+<span class="kw">fi</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-title" style="margin-top:24px;margin-bottom:12px">Non-Obvious Issues AI Caught</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">BGP Probe Fingerprint</div>
+      <p class="card-muted" style="font-size:12px;margin-top:6px">~444KB/day constant traffic pattern = IKE keepalives, NOT application data. Prevents false negatives on "active" VPNs.</p>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--yellow)">macOS Bash 3.2</div>
+      <p class="card-muted" style="font-size:12px;margin-top:6px"><code>declare -A</code> and <code>mapfile</code> silently fail on macOS default bash. All scripts rewritten using POSIX-compatible temp file patterns.</p>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--red)">Asymmetric Routing</div>
+      <p class="card-muted" style="font-size:12px;margin-top:6px">EC2 with public IP unreachable via SSH because route table sent replies to TGW, not IGW. Diagnosed from route table + subnet association analysis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 8 — TIMELINE ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">📅</div>
+    <div>
+      <div class="section-title">Project Timeline</div>
+      <div class="section-sub">From first query to realized savings in one sprint</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-head green">Day 1 — EC2 Tag Compliance Audit</div>
+      <div class="tl-body">Scanned 862 instances across 20 regions. Identified 225 non-compliant. Generated termination input files and owner accountability report.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-head green">Day 1 — Owner Notification</div>
+      <div class="tl-body">Produced actionable owner-grouped report with instance IDs. 38 owners self-remediated. 217 terminated.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-head green">Day 2 — CloudWatch + CloudTrail Idle Audit</div>
+      <div class="tl-body">635 instances scored. 45 delete candidates (score 80+). 60 right-size candidates identified.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-head green">Day 2–3 — Network Infrastructure Audit (eu-central-1)</div>
+      <div class="tl-body">179 VPCs, 55 TGW attachments, 22 VPN connections analyzed with confidence scoring.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-head green">Day 3 — eu-central-1 Cleanup Executed</div>
+      <div class="tl-body">115 VPCs deleted. 22 VPN connections deleted. 55 TGW attachments deleted. $2,772/month savings realized.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-head green">Day 4 — Multi-Region Expansion</div>
+      <div class="tl-body">Audited us-east-1, us-east-2, sa-east-1, eu-west-1, and 6 more regions. Runbooks generated per region.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot done"></div>
+      <div class="tl-head green">Day 4–5 — Documentation &amp; Stakeholder Reporting</div>
+      <div class="tl-body">Confluence pages auto-published. JIRA tickets XCSEC-1227 and XCSEC-1228 documented. Portfolio created.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot active"></div>
+      <div class="tl-head blue">Ongoing — Daily Compliance Monitoring</div>
+      <div class="tl-body">Scheduled job refreshes EC2 compliance report daily at 4PM IST. New non-compliant instances flagged within 24 hours.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-head" style="color:var(--muted)">Next — Execute Remaining Region Cleanups</div>
+      <div class="tl-body">Runbooks ready for us-east-1, us-east-2, sa-east-1, eu-west-1. Pending write-profile execution. $71,280/yr remaining to capture.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SECTION 9 — AI IMPACT ═══════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-icon">🤖</div>
+    <div>
+      <div class="section-title">My Engineering Approach with AI</div>
+      <div class="section-sub">How I applied domain expertise to extract maximum value from AI — beyond speed, into depth and accuracy</div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card" style="border-color:var(--green)">
+      <div style="font-size:28px;margin-bottom:8px">⚡</div>
+      <div class="card-title">My Speed Advantage</div>
+      <p class="card-muted" style="font-size:13px;margin-top:6px">I completed a full 20-region audit in <strong class="green">&lt;4 hours</strong>. The same work manually would take <strong class="red">4–6 weeks</strong>. I directed the AI with precise queries and immediately validated each output — the speed came from my ability to iterate fast with engineering confidence.</p>
+    </div>
+    <div class="card" style="border-color:var(--blue)">
+      <div style="font-size:28px;margin-bottom:8px">🔍</div>
+      <div class="card-title">Multi-Service Correlation</div>
+      <p class="card-muted" style="font-size:13px;margin-top:6px">I correlated 6 AWS services simultaneously: EC2, CloudWatch, CloudTrail, VPC, TGW, VPN. I identified that BGP keepalive probes (~444KB/day) were masking idle VPNs — a pattern invisible to standard cost dashboards.</p>
+    </div>
+    <div class="card" style="border-color:var(--purple)">
+      <div style="font-size:28px;margin-bottom:8px">🧠</div>
+      <div class="card-title">Deep Network Reasoning</div>
+      <p class="card-muted" style="font-size:13px;margin-top:6px">I traced full traffic flows: asymmetric routing causing SSH failures, VPC peering → TGW → VPN paths to corporate F5 GPT, and identified exactly which AWS API (VPC vs VPN vs Connect) to use per TGW attachment type.</p>
+    </div>
+    <div class="card" style="border-color:var(--yellow)">
+      <div style="font-size:28px;margin-bottom:8px">📝</div>
+      <div class="card-title">Stakeholder Communication</div>
+      <p class="card-muted" style="font-size:13px;margin-top:6px">I published 3 Confluence pages, updated 2 JIRA tickets with full evidence, generated per-region cleanup runbooks, and built this portfolio — all within the same project sprint, maintaining full documentation trail.</p>
+    </div>
+    <div class="card" style="border-color:var(--orange)">
+      <div style="font-size:28px;margin-bottom:8px">🔧</div>
+      <div class="card-title">Real-World Problem Solving</div>
+      <p class="card-muted" style="font-size:13px;margin-top:6px">I diagnosed and resolved real execution blockers: macOS bash 3.2 incompatibility in all scripts, wrong TGW deletion API per attachment type, broken pipe errors — converting analysis into production-ready automation.</p>
+    </div>
+    <div class="card" style="border-color:var(--red)">
+      <div style="font-size:28px;margin-bottom:8px">🛡️</div>
+      <div class="card-title">Production Safety</div>
+      <p class="card-muted" style="font-size:13px;margin-top:6px">I identified and explicitly protected 12 Direct Connect links, 5 active VPN tunnels (2/2 UP, GB-scale GCP cross-cloud traffic), and 82 DX Gateways — ensuring zero production impact throughout the entire cleanup process.</p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div style="margin-bottom:12px">
+    <span style="font-weight:700;font-size:15px;color:var(--text)">Chirag Gulati</span>
+    <span style="margin:0 10px;color:var(--border)">|</span>
+    <a href="https://www.linkedin.com/in/chirag-gulati" style="color:var(--blue);text-decoration:none;font-size:13px">linkedin.com/in/chirag-gulati</a>
+  </div>
+  <div>Cloud Infrastructure &amp; FinOps · AI-Driven Operations · AWS Cost Optimization</div>
+  <div style="margin-top:6px;color:var(--muted);font-size:12px">All AWS account IDs, resource IDs, email addresses, and internal hostnames have been anonymized for public sharing.</div>
+  <div style="margin-top:6px;color:#444;font-size:12px">Powered by <a href="https://opencode.ai" style="color:var(--blue);text-decoration:none">OpenCode AI</a></div>
+</footer>
+
+</body>
+</html>

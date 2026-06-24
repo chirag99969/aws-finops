@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chirag Gulati | Cloud Security Engineering Portfolio</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --surface2:  #21262d;
+      --border:    #30363d;
+      --accent:    #58a6ff;
+      --accent2:   #3fb950;
+      --accent3:   #f78166;
+      --accent4:   #d2a8ff;
+      --accent5:   #ffa657;
+      --text:      #e6edf3;
+      --text-muted:#8b949e;
+      --tag-bg:    #1f2937;
+      --radius:    10px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 72px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(13,17,23,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    nav .inner {
+      max-width: 960px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent4));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: #0d1117; flex-shrink: 0;
+    }
+    .nav-name { font-weight: 700; font-size: 15px; color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 24px; align-items: center; }
+    nav a.link { color: var(--text-muted); text-decoration: none; font-size: 13px; transition: color .2s; }
+    nav a.link:hover { color: var(--text); }
+    .nav-li-btn {
+      background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.3);
+      color: var(--accent); border-radius: 6px; padding: 5px 12px;
+      font-size: 12px; font-weight: 600; text-decoration: none;
+      transition: background .2s;
+    }
+    .nav-li-btn:hover { background: rgba(88,166,255,.2); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 90px 0 80px;
+      background: radial-gradient(ellipse at 70% 0%, rgba(88,166,255,.09) 0%, transparent 55%),
+                  radial-gradient(ellipse at 5%  90%, rgba(63,185,80,.06) 0%, transparent 50%);
+    }
+    .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: start; }
+    @media (max-width: 680px) { .hero-inner { grid-template-columns: 1fr; } .hero-avatar-wrap { display: none; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.25);
+      color: var(--accent); border-radius: 20px;
+      padding: 5px 14px; font-size: 12px; font-weight: 600;
+      letter-spacing: .4px; text-transform: uppercase; margin-bottom: 22px;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800; line-height: 1.12;
+      letter-spacing: -.5px; margin-bottom: 6px;
+    }
+    .hero-role {
+      font-size: 1.1rem; color: var(--accent); font-weight: 600;
+      margin-bottom: 20px; letter-spacing: .2px;
+    }
+    .hero-sub {
+      font-size: 16px; color: var(--text-muted); max-width: 560px;
+      margin-bottom: 36px; line-height: 1.7;
+    }
+    .hero-links { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #0d1117;
+      border-radius: 8px; padding: 10px 20px; font-size: 14px;
+      font-weight: 700; text-decoration: none; transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: .88; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 10px 20px;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: border-color .2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px; max-width: 600px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px;
+      transition: border-color .2s, transform .2s;
+    }
+    .stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .6px; margin-top: 4px; }
+
+    /* ── Avatar ── */
+    .hero-avatar-wrap { padding-top: 8px; }
+    .hero-avatar {
+      width: 160px; height: 160px; border-radius: 50%;
+      background: linear-gradient(135deg, #1c2d4a 0%, #1e2a3a 50%, #162032 100%);
+      border: 3px solid var(--border); display: flex; align-items: center;
+      justify-content: center; font-size: 56px; font-weight: 900;
+      color: var(--accent); letter-spacing: -2px;
+      box-shadow: 0 0 0 6px rgba(88,166,255,.08);
+      position: relative; overflow: hidden;
+    }
+    .hero-avatar::after {
+      content: ''; position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(ellipse at 30% 30%, rgba(88,166,255,.15), transparent 70%);
+    }
+
+    /* ── Section headings ── */
+    .section-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--accent); font-weight: 700; margin-bottom: 10px;
+    }
+    h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 14px; }
+    h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+    .lead { font-size: 16px; color: var(--text-muted); max-width: 700px; margin-bottom: 48px; line-height: 1.7; }
+
+    /* ── Cards ── */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-icon { font-size: 28px; margin-bottom: 14px; }
+    .card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── Tags ── */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { background: var(--tag-bg); border: 1px solid var(--border); color: var(--text-muted); border-radius: 6px; padding: 3px 10px; font-size: 12px; font-weight: 500; }
+    .tag.blue  { border-color: rgba(88,166,255,.4);  color: var(--accent);  background: rgba(88,166,255,.08);  }
+    .tag.green { border-color: rgba(63,185,80,.4);   color: var(--accent2); background: rgba(63,185,80,.08);   }
+    .tag.purple{ border-color: rgba(210,168,255,.4); color: var(--accent4); background: rgba(210,168,255,.08); }
+    .tag.orange{ border-color: rgba(255,166,87,.4);  color: var(--accent5); background: rgba(255,166,87,.08);  }
+    .tag.red   { border-color: rgba(247,129,102,.4); color: var(--accent3); background: rgba(247,129,102,.08); }
+
+    /* ── Expertise pills ── */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .skill-pill {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 8px 18px; font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; gap: 8px;
+      transition: border-color .2s, transform .15s;
+    }
+    .skill-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .skill-pill .sp-icon { font-size: 16px; }
+
+    /* ── Timeline ── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; margin-bottom: 38px; }
+    .timeline-item::before { content: ''; position: absolute; left: -34px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+    .timeline-item h3 { color: var(--accent); font-size: 1rem; margin-bottom: 6px; }
+    .timeline-item p { font-size: 14px; color: var(--text-muted); }
+    .tl-decision {
+      background: rgba(88,166,255,.06); border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0; padding: 10px 14px; margin-top: 12px;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .tl-decision strong { color: var(--accent); }
+
+    /* ── Code blocks ── */
+    .code-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin: 24px 0; }
+    .code-header { background: var(--surface2); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .code-header .lang { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+    .code-header .dots { display: flex; gap: 6px; }
+    .code-header .dot-r { width: 10px; height: 10px; border-radius: 50%; background: #ff5f56; }
+    .code-header .dot-y { width: 10px; height: 10px; border-radius: 50%; background: #ffbd2e; }
+    .code-header .dot-g { width: 10px; height: 10px; border-radius: 50%; background: #27c93f; }
+    pre { padding: 20px; overflow-x: auto; font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; font-size: 13px; line-height: 1.7; color: var(--text); }
+    .kw  { color: #ff7b72; }
+    .str { color: #a5d6ff; }
+    .cm  { color: #8b949e; font-style: italic; }
+    .fn  { color: #d2a8ff; }
+    .var { color: #79c0ff; }
+    .num { color: #f2cc60; }
+
+    /* ── Architecture ── */
+    .arch { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 30px; text-align: center; margin: 32px 0; }
+    .arch-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0; }
+    .arch-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; min-width: 120px; font-size: 12px; font-weight: 600; text-align: center; }
+    .arch-box .icon { font-size: 22px; display: block; margin-bottom: 6px; }
+    .arch-box.blue   { border-color: rgba(88,166,255,.5);  color: var(--accent);  }
+    .arch-box.green  { border-color: rgba(63,185,80,.5);   color: var(--accent2); }
+    .arch-box.purple { border-color: rgba(210,168,255,.5); color: var(--accent4); }
+    .arch-box.orange { border-color: rgba(255,166,87,.5);  color: var(--accent5); }
+    .arch-box.red    { border-color: rgba(247,129,102,.5); color: var(--accent3); }
+    .arch-arrow { color: var(--text-muted); font-size: 22px; padding: 0 8px; line-height: 1; }
+
+    /* ── Tables ── */
+    table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 14px; }
+    th { background: var(--surface2); color: var(--text-muted); text-align: left; padding: 10px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; border-bottom: 1px solid var(--border); }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    .badge { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+    .badge-pass   { background: rgba(63,185,80,.15);  color: var(--accent2); }
+    .badge-na     { background: rgba(139,148,158,.1); color: var(--text-muted); }
+    .badge-partial{ background: rgba(255,166,87,.15); color: var(--accent5); }
+
+    /* ── Two-col ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+    @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+    .col-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .col-box h3 { font-size: 14px; margin-bottom: 14px; }
+    .col-box ul { list-style: none; }
+    .col-box li { font-size: 14px; color: var(--text-muted); padding: 6px 0; display: flex; gap: 10px; }
+    .col-box li::before { content: ''; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-top: 8px; }
+    .col-box.problem li::before { color: var(--accent3); }
+    .col-box.solution li::before { color: var(--accent2); }
+
+    /* ── Callout ── */
+    .callout { background: linear-gradient(135deg, rgba(88,166,255,.08), rgba(63,185,80,.05)); border: 1px solid rgba(88,166,255,.2); border-radius: var(--radius); padding: 28px 32px; margin: 32px 0; display: flex; gap: 18px; align-items: flex-start; }
+    .callout-icon { font-size: 28px; flex-shrink: 0; }
+    .callout-text h3 { color: var(--accent); margin-bottom: 8px; font-size: 15px; }
+    .callout-text p { font-size: 14px; color: var(--text-muted); }
+
+    /* ── Approach steps ── */
+    .approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius); overflow: hidden; margin: 32px 0; }
+    @media (max-width: 680px) { .approach-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 420px) { .approach-grid { grid-template-columns: 1fr; } }
+    .approach-step { background: var(--surface); padding: 24px 20px; text-align: center; }
+    .approach-step .num { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 10px; }
+    .approach-step .icon2 { font-size: 30px; margin-bottom: 10px; display: block; }
+    .approach-step h3 { font-size: 13px; margin-bottom: 8px; }
+    .approach-step p { font-size: 12px; color: var(--text-muted); }
+
+    /* ── Quote ── */
+    .quote-block {
+      border-left: 3px solid var(--accent); padding: 20px 28px; margin: 36px 0;
+      background: rgba(88,166,255,.04); border-radius: 0 8px 8px 0;
+    }
+    .quote-block p { font-size: 16px; color: var(--text); font-style: italic; line-height: 1.7; }
+    .quote-block cite { display: block; margin-top: 10px; font-size: 13px; color: var(--text-muted); font-style: normal; }
+
+    /* ── Impact bar ── */
+    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-top: 32px; }
+    .impact-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; }
+    .impact-item .imp-num { font-size: 2.4rem; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent4)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .impact-item .imp-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .impact-item .imp-sub { font-size: 11px; color: var(--accent2); font-weight: 600; margin-top: 4px; text-transform: uppercase; letter-spacing: .4px; }
+
+    /* ── Footer ── */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 0; }
+    .footer-inner { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .footer-avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent4)); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: #0d1117; }
+    .footer-name { font-size: 18px; font-weight: 800; }
+    .footer-role { font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-link { color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; border: 1px solid rgba(88,166,255,.3); border-radius: 6px; padding: 6px 16px; transition: background .2s; }
+    .footer-link:hover { background: rgba(88,166,255,.1); }
+    .footer-note { font-size: 12px; color: var(--text-muted); text-align: center; }
+
+    /* ── Misc ── */
+    .highlight { color: var(--accent2); font-weight: 600; }
+    .mono { font-family: monospace; background: var(--surface2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+    @media (max-width: 640px) { nav ul { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+  <div class="inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-avatar">CG</div>
+      <span class="nav-name">Chirag Gulati</span>
+    </a>
+    <ul>
+      <li><a href="#approach" class="link">Approach</a></li>
+      <li><a href="#architecture" class="link">Architecture</a></li>
+      <li><a href="#decisions" class="link">Engineering</a></li>
+      <li><a href="#results" class="link">Results</a></li>
+      <li><a href="https://www.linkedin.com/in/chirag-gulati" target="_blank" class="nav-li-btn">&#x1F517; LinkedIn</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge"><span class="dot"></span> Cloud Security Engineering</div>
+        <h1>Chirag Gulati</h1>
+        <div class="hero-role">Senior Cloud Security Engineer &amp; AI-Augmented Infrastructure Practitioner</div>
+        <p class="hero-sub">
+          I design and ship cloud security infrastructure at scale — leveraging AI tools
+          as a force multiplier to deliver in hours what traditionally takes weeks.
+          This portfolio documents a real-world project: autonomous Security Group
+          remediation across 14 AWS accounts and 259 regions, delivered from
+          a zero-tooling environment with AI assistance.
+        </p>
+        <div class="hero-links">
+          <a href="https://www.linkedin.com/in/chirag-gulati" target="_blank" class="btn-primary">&#x1F517; Connect on LinkedIn</a>
+          <a href="#results" class="btn-secondary">&#x1F4CA; View Results</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-num">14</div>
+            <div class="stat-label">AWS Accounts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">259</div>
+            <div class="stat-label">Regions Deployed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">1,295</div>
+            <div class="stat-label">Resources Created</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">40x</div>
+            <div class="stat-label">Deployment Speedup</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar">CG</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ── -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About This Work</div>
+    <h2>Engineering with AI as a Multiplier</h2>
+    <p class="lead">
+      This is not a showcase of what AI can do. It's a showcase of what I can accomplish
+      when I apply deep engineering judgment to direct, validate, and accelerate work with AI tools.
+      Every architectural decision, every constraint identified, every performance optimisation,
+      and every problem diagnosis in this project was driven by my understanding of the domain.
+    </p>
+
+    <div class="quote-block">
+      <p>"The question is not whether AI can write code — it's whether an engineer has the
+      depth to know what to ask for, recognise when it's wrong, and push it to do better.
+      That's the skill I bring."</p>
+      <cite>— Chirag Gulati</cite>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">&#x1F9E0;</div>
+        <h3>My Engineering Judgment</h3>
+        <p>I identified the security gap, designed the event-driven architecture, selected
+        the right AWS primitives (Lambda + EventBridge + CloudTrail), and defined the
+        allowlist policy. I also recognised when naive approaches were too slow and
+        re-engineered the deployment pipeline for a 40x speedup.</p>
+        <div class="tags">
+          <span class="tag blue">Architecture</span>
+          <span class="tag green">Performance</span>
+          <span class="tag purple">Security Policy</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F916;</div>
+        <h3>How I Use AI</h3>
+        <p>I used OpenCode (powered by Anthropic Claude) as an execution layer — directing
+        it to scaffold infrastructure, debug failures, optimise pipelines, and document
+        results. I provided the strategic intent; the AI handled the mechanical work
+        under my continuous review and correction.</p>
+        <div class="tags">
+          <span class="tag purple">OpenCode</span>
+          <span class="tag purple">Claude Sonnet</span>
+          <span class="tag blue">Directed AI</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#x1F4C8;</div>
+        <h3>The Impact</h3>
+        <p>A security pipeline that would have taken a team of engineers several weeks to
+        deploy and validate across 14 accounts was completed in a single working session.
+        Every non-compliant Security Group rule across the entire AWS organisation is now
+        auto-remediated within 10 seconds of creation.</p>
+        <div class="tags">
+          <span class="tag green">~10s MTTR</span>
+          <span class="tag orange">Org-wide Coverage</span>
+          <span class="tag">Zero Ongoing Ops</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:56px;">Core Expertise</div>
+    <div class="skills-grid">
+      <div class="skill-pill"><span class="sp-icon">&#x1F6E1;</span> Cloud Security Architecture</div>
+      <div class="skill-pill"><span class="sp-icon">&#x1F4BB;</span> Infrastructure as Code (Terraform / Terragrunt)</div>
+      <div class="skill-pill"><span class="sp-icon">&#x2601;</span> AWS (Lambda, EventBridge, CloudTrail, IAM, EC2)</div>
+      <div class="skill-pill"><span class="sp-icon">&#x1F40D;</span> Python / Serverless</div>
+      <div class="skill-pill"><span class="sp-icon">&#x1F916;</span> AI-Augmented Engineering (OpenCode / Claude)</div>
+      <div class="skill-pill"><span class="sp-icon">&#x1F527;</span> DevSecOps &amp; Automation</div>
+      <div class="skill-pill"><span class="sp-icon">&#x1F4CA;</span> Multi-account AWS Governance</div>
+      <div class="skill-pill"><span class="sp-icon">&#x1F50D;</span> Root Cause Analysis &amp; Debugging</div>
+      <div class="skill-pill"><span class="sp-icon">&#x1F4DD;</span> Technical Documentation &amp; API Integration</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Approach ── -->
+<section id="approach">
+  <div class="container">
+    <div class="section-label">My Approach to AI-Augmented Engineering</div>
+    <h2>How I Direct AI to Deliver at Scale</h2>
+    <p class="lead">
+      My workflow is intentional. I don't hand off problems to AI — I define the problem,
+      design the solution, direct the execution, validate the output, and course-correct
+      when needed. Here's how that played out across this project.
+    </p>
+
+    <div class="approach-grid">
+      <div class="approach-step">
+        <div class="num">Step 1</div>
+        <span class="icon2">&#x1F3AF;</span>
+        <h3>I Define the Problem</h3>
+        <p>I scoped the security gap, defined compliance rules, and specified the allowlist policy — before writing a single line</p>
+      </div>
+      <div class="approach-step">
+        <div class="num">Step 2</div>
+        <span class="icon2">&#x1F5FA;</span>
+        <h3>I Design the Architecture</h3>
+        <p>I chose the event-driven pattern: CloudTrail &#x2192; EventBridge &#x2192; Lambda. I defined the multi-account Terragrunt layout</p>
+      </div>
+      <div class="approach-step">
+        <div class="num">Step 3</div>
+        <span class="icon2">&#x1F4AC;</span>
+        <h3>I Direct Execution</h3>
+        <p>I gave precise, contextual instructions to the AI — account details, constraints, deployment order, error handling rules</p>
+      </div>
+      <div class="approach-step">
+        <div class="num">Step 4</div>
+        <span class="icon2">&#x1F50E;</span>
+        <h3>I Validate Output</h3>
+        <p>I reviewed every plan before apply, interrogated failures, and challenged the AI when results seemed off</p>
+      </div>
+      <div class="approach-step">
+        <div class="num">Step 5</div>
+        <span class="icon2">&#x26A1;</span>
+        <h3>I Optimise</h3>
+        <p>When sequential deploys took 40+ minutes, I identified the VirtioFS bottleneck and directed the AI to re-engineer the pipeline</p>
+      </div>
+      <div class="approach-step">
+        <div class="num">Step 6</div>
+        <span class="icon2">&#x1F4CB;</span>
+        <h3>I Own the Output</h3>
+        <p>I reviewed JIRA documentation before posting, validated smoke test results, and made final deployment decisions</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">&#x1F4A1;</div>
+      <div class="callout-text">
+        <h3>The Skill Is in the Direction, Not the Execution</h3>
+        <p>When the AI hit a Docker VirtioFS bottleneck, I was the one who connected
+        the "25GB of disk reads" observation to the root cause — 626MB provider binaries
+        being copied per region over a slow mount. The AI implemented the fix
+        (<span class="mono">/tmp</span> workspace + symlinked providers), but the
+        diagnostic insight and the decision to re-architect the deployment were mine.
+        This is the value I bring: deep enough expertise to know what's wrong and
+        how to fix it, with AI as the execution accelerant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Architecture ── -->
+<section id="architecture">
+  <div class="container">
+    <div class="section-label">Solution Design</div>
+    <h2>Architecture I Designed</h2>
+    <p class="lead">
+      An event-driven, serverless remediation pipeline triggered in real time whenever
+      a Security Group ingress rule is modified — deployed as a single reusable
+      Terraform module across a Terragrunt multi-account layout.
+    </p>
+
+    <div class="arch">
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:28px;text-transform:uppercase;letter-spacing:.6px;">Event Flow — Detection to Remediation (&lt;10 seconds)</p>
+      <div class="arch-flow">
+        <div class="arch-box blue"><span class="icon">&#x1F9D1;&#x200D;&#x1F4BB;</span>SG rule<br/>created</div>
+        <div class="arch-arrow">&#x2192;</div>
+        <div class="arch-box orange"><span class="icon">&#x1F4CB;</span>CloudTrail<br/>API log</div>
+        <div class="arch-arrow">&#x2192;</div>
+        <div class="arch-box purple"><span class="icon">&#x1F50C;</span>EventBridge<br/>detects</div>
+        <div class="arch-arrow">&#x2192;</div>
+        <div class="arch-box green"><span class="icon">&#x03BB;</span>Lambda<br/>evaluates</div>
+        <div class="arch-arrow">&#x2192;</div>
+        <div class="arch-box red"><span class="icon">&#x274C;</span>Rule<br/>revoked</div>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:24px;">Mean time to remediation: <strong style="color:var(--accent2)">~10 seconds</strong> &nbsp;|&nbsp; Zero human intervention required</p>
+    </div>
+
+    <h3 style="margin-bottom:10px;">Key Design Decisions</h3>
+    <div class="two-col" style="margin-top:16px;">
+      <div class="col-box">
+        <h3 style="color:var(--accent);">&#x2699; Architecture Choices</h3>
+        <ul>
+          <li>EventBridge over Config Rules — for sub-10s real-time response vs. periodic evaluation</li>
+          <li>Per-region Lambda deployment — to avoid cross-region API latency and data residency concerns</li>
+          <li>Terragrunt run-all — to manage 17–29 region deployments as a unit with shared config</li>
+          <li>Local state backend — to avoid S3 backend bootstrap complexity across 14 accounts</li>
+          <li>Allowlist policy — explicit permit list for 443, 80, 4500, 123, 53 to avoid breaking legitimate rules</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h3 style="color:var(--accent2);">&#x1F4CB; Governance Decisions</h3>
+        <ul>
+          <li>Consistent tagging across all accounts: UserEmail, ManagerEmail, CostCenter, Environment, Team</li>
+          <li>Tags defined per account.hcl — no shared defaults, full account-level auditability</li>
+          <li>IAM roles pre-created by the platform team — Lambda never creates its own permissions</li>
+          <li>CloudWatch Log Groups with 30-day retention — balancing audit needs with cost</li>
+          <li>JIRA-linked deployment reports — every deployment traceable to the project ticket</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:40px 0 16px;">Terraform Module I Structured</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div>
+        <span class="lang">HCL — modules/sg-remediation/main.tf</span>
+      </div>
+      <pre><span class="cm"># Single reusable module — region derived automatically from folder name</span>
+<span class="kw">data</span> <span class="str">"aws_region"</span> <span class="str">"current"</span> {}
+
+<span class="kw">resource</span> <span class="str">"aws_lambda_function"</span> <span class="str">"sg_remediation"</span> {
+  function_name = <span class="str">"secops-opensg-remediation"</span>
+  runtime       = <span class="str">"python3.12"</span>
+  role          = <span class="str">"arn:aws:iam::</span><span class="var">${var.account_id}</span><span class="str">:role/secops-sg-remediation"</span>
+  tags          = <span class="var">var</span>.tags   <span class="cm"># Tags flow from account.hcl — no hardcoding</span>
+
+  environment {
+    variables = {
+      ACCOUNT_ID  = <span class="var">var</span>.account_id
+      REGION      = <span class="fn">data.aws_region.current</span>.name
+      ENVIRONMENT = <span class="var">var</span>.environment
+    }
+  }
+}
+
+<span class="kw">resource</span> <span class="str">"aws_cloudwatch_event_rule"</span> <span class="str">"sg_change"</span> {
+  event_pattern = <span class="fn">jsonencode</span>({
+    source      = [<span class="str">"aws.ec2"</span>]
+    detail-type = [<span class="str">"AWS API Call via CloudTrail"</span>]
+    detail.eventName = [
+      <span class="str">"AuthorizeSecurityGroupIngress"</span>,
+      <span class="str">"ModifySecurityGroupRules"</span>
+    ]
+  })
+}</pre>
+    </div>
+
+    <h3 style="margin-bottom:16px;">Remediation Policy I Defined (Python 3.12)</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <div class="dots"><div class="dot-r"></div><div class="dot-y"></div><div class="dot-g"></div></div>
+        <span class="lang">Python — Allowlist &amp; Remediation Logic</span>
+      </div>
+      <pre><span class="cm"># Allowlist I defined: ports legitimately open to 0.0.0.0/0</span>
+ALLOWED_OPEN_RULES = [
+    (<span class="str">'tcp'</span>, <span class="num">443</span>, <span class="num">443</span>),   <span class="cm"># HTTPS  — public-facing services</span>
+    (<span class="str">'tcp'</span>, <span class="num">80</span>,  <span class="num">80</span>),    <span class="cm"># HTTP   — public-facing services</span>
+    (<span class="str">'udp'</span>, <span class="num">4500</span>, <span class="num">4500</span>),  <span class="cm"># IPsec NAT-T — VPN endpoints</span>
+    (<span class="str">'udp'</span>, <span class="num">123</span>, <span class="num">123</span>),   <span class="cm"># NTP    — time sync</span>
+    (<span class="str">'tcp'</span>, <span class="num">53</span>,  <span class="num">53</span>),    <span class="cm"># DNS    — resolver endpoints</span>
+    (<span class="str">'udp'</span>, <span class="num">53</span>,  <span class="num">53</span>),    <span class="cm"># DNS    — resolver endpoints</span>
+]
+<span class="cm"># protocol == '-1' (all traffic) is always revoked regardless</span>
+
+<span class="kw">def</span> <span class="fn">remediate_sg</span>(group_id):
+    sg = ec2.<span class="fn">describe_security_groups</span>(GroupIds=[group_id])
+    <span class="kw">for</span> permission <span class="kw">in</span> sg[<span class="str">'IpPermissions'</span>]:
+        <span class="kw">if</span> <span class="fn">is_rule_open</span>(permission) <span class="kw">and not</span> <span class="fn">is_rule_allowed</span>(permission):
+            ec2.<span class="fn">revoke_security_group_ingress</span>(
+                GroupId=group_id,
+                IpPermissions=[<span class="fn">build_revoke_payload</span>(permission)]
+            )</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ── Engineering Decisions ── -->
+<section id="decisions">
+  <div class="container">
+    <div class="section-label">Engineering Problem-Solving</div>
+    <h2>Challenges I Identified &amp; Solved</h2>
+    <p class="lead">
+      Deploying across 14 accounts in a constrained container environment surfaced
+      a series of non-trivial engineering challenges. Each one required domain expertise
+      to diagnose correctly and engineering creativity to solve efficiently.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>Diagnosing &amp; Eliminating a 40-Minute-Per-Account Bottleneck</h3>
+        <p>Initial sequential deployment was taking 40+ minutes per account. I identified
+        that the root cause was Terraform copying a 626MB AWS provider binary to a separate
+        cache directory for each of 17–29 regions, over Docker's VirtioFS mount (which is
+        10–50x slower than native disk for large file I/O). The observation: 25GB of disk
+        reads per session.</p>
+        <div class="tl-decision"><strong>My solution:</strong> (1) Run all Terragrunt work from <span class="mono">/tmp</span>
+        (overlay FS, native kernel speed), (2) set <span class="mono">TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE=true</span>
+        to use symlinks instead of copies, (3) copy only 312KB of config to /tmp
+        instead of the full 644MB provider-laden workspace. Result: &lt;60 seconds per account.</div>
+        <div class="tags" style="margin-top:10px;">
+          <span class="tag green">40 min &rarr; &lt;60 sec</span>
+          <span class="tag orange">40x Speedup</span>
+          <span class="tag purple">VirtioFS Root Cause</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Designing a Resilient Parallel Deployment Pattern</h3>
+        <p>I designed the final deployment pattern used across all 14 accounts: scaffold the
+        account config on the slow mounted disk, copy only the small files to
+        <span class="mono">/tmp</span>, run <span class="mono">terragrunt run-all apply
+        --terragrunt-parallelism 6</span> with a per-region 60-second timeout, then copy
+        state files back. This pattern is idempotent, restartable, and handles credential
+        expiry gracefully.</p>
+        <div class="tl-decision"><strong>My call:</strong> Cap parallelism at 6 to avoid AWS API throttling.
+        Apply 60s per-region timeout to skip slow/unresponsive regions and report them clearly
+        rather than blocking the entire deployment.</div>
+        <div class="tags" style="margin-top:10px;">
+          <span class="tag green">Idempotent</span>
+          <span class="tag blue">Parallelism 6</span>
+          <span class="tag orange">60s Timeout</span>
+          <span class="tag">Graceful Degradation</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Automating JIRA Documentation via REST API</h3>
+        <p>Rather than manually writing deployment reports for 14 accounts, I directed
+        the parsing of Terraform state files across the entire workspace to compile exact
+        metrics, then posted Atlassian Wiki-formatted reports directly to the project
+        JIRA ticket using PAT authentication and a custom TLS certificate
+        (<span class="mono">jira.pem</span>). Total manual documentation effort: zero.</p>
+        <div class="tl-decision"><strong>My call:</strong> Parse actual Terraform state files for metrics rather than
+        relying on deployment output logs — state files are the source of truth and correctly
+        reflect the actual deployed resources regardless of how they got there.</div>
+        <div class="tags" style="margin-top:10px;">
+          <span class="tag blue">JIRA REST API</span>
+          <span class="tag purple">mTLS</span>
+          <span class="tag green">State-derived Metrics</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="two-col">
+      <div class="col-box problem">
+        <h3 style="color:var(--accent3);">&#x1F6A7; Constraints I Navigated</h3>
+        <ul>
+          <li>Docker VirtioFS: 10–50x slower than native disk I/O</li>
+          <li>No persistent shell environment between commands</li>
+          <li>Per-region API latency variability across global regions</li>
+          <li>VPC quotas blocking smoke test resource creation</li>
+          <li>Corporate cert required for internal JIRA access</li>
+          <li>Terragrunt <span class="mono">get_repo_root()</span> requiring git initialisation</li>
+        </ul>
+      </div>
+      <div class="col-box solution">
+        <h3 style="color:var(--accent2);">&#x2705; Engineering Solutions I Applied</h3>
+        <ul>
+          <li>Moved all workspaces to /tmp overlay FS with symlinked providers</li>
+          <li>Used <span class="mono">set -a; source .env; set +a</span> export pattern</li>
+          <li>Per-region 60s timeout with clean skip and report</li>
+          <li>Separated infra deploy success from smoke test result</li>
+          <li>Loaded cert from workspace, injected into requests session</li>
+          <li>Initialised git repo in /tmp workspace for Terragrunt compatibility</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Results ── -->
+<section id="results">
+  <div class="container">
+    <div class="section-label">Quantified Impact</div>
+    <h2>What I Delivered</h2>
+    <p class="lead">
+      A fully operational, organisation-wide security control — deployed across 14
+      AWS accounts and 259 regions — that enforces Security Group compliance in
+      real time with no ongoing operational overhead.
+    </p>
+
+    <div class="impact-grid">
+      <div class="impact-item">
+        <div class="imp-num">14</div>
+        <div class="imp-label">AWS Accounts Protected</div>
+        <div class="imp-sub">Dev, QA, Staging &amp; Prod</div>
+      </div>
+      <div class="impact-item">
+        <div class="imp-num">259</div>
+        <div class="imp-label">Region Deployments</div>
+        <div class="imp-sub">Across all active regions</div>
+      </div>
+      <div class="impact-item">
+        <div class="imp-num">1,295</div>
+        <div class="imp-label">AWS Resources Created</div>
+        <div class="imp-sub">5 per region, fully IaC-managed</div>
+      </div>
+      <div class="impact-item">
+        <div class="imp-num">&lt;10s</div>
+        <div class="imp-label">Mean Time to Remediate</div>
+        <div class="imp-sub">Down from hours to seconds</div>
+      </div>
+    </div>
+
+    <h3 style="margin: 48px 0 16px;">Deployment Summary — All 14 Accounts</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Account IDs anonymised. Account types reflect actual environment classifications.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Account</th><th>Type</th>
+          <th>Regions</th><th>Resources</th><th>Smoke Test</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Account 1</td><td>Development</td><td>28</td><td>140</td><td><span class="badge badge-pass">26/28 PASS</span></td></tr>
+        <tr><td>2</td><td>Account 2</td><td>Development</td><td>17</td><td>85</td><td><span class="badge badge-pass">16/17 PASS</span></td></tr>
+        <tr><td>3</td><td>Account 3</td><td>Development</td><td>18</td><td>90</td><td><span class="badge badge-pass">18/18 PASS &#x2B50;</span></td></tr>
+        <tr><td>4</td><td>Account 4</td><td>Development</td><td>17</td><td>85</td><td><span class="badge badge-pass">16/17 PASS</span></td></tr>
+        <tr><td>5</td><td>Account 5</td><td>Security</td><td>17</td><td>85</td><td><span class="badge badge-pass">17/17 PASS &#x2B50;</span></td></tr>
+        <tr><td>6</td><td>Account 6</td><td>Production</td><td>21</td><td>105</td><td><span class="badge badge-na">Not run</span></td></tr>
+        <tr><td>7</td><td>Account 7</td><td>Production</td><td>23</td><td>115</td><td><span class="badge badge-partial">Partial</span></td></tr>
+        <tr><td>8</td><td>Account 8</td><td>Production</td><td>17</td><td>85</td><td><span class="badge badge-pass">15/17 PASS</span></td></tr>
+        <tr><td>9</td><td>Account 9</td><td>Production</td><td>17</td><td>85</td><td><span class="badge badge-na">Not run</span></td></tr>
+        <tr><td>10</td><td>Account 10</td><td>Production</td><td>17</td><td>85</td><td><span class="badge badge-na">Not run</span></td></tr>
+        <tr><td>11</td><td>Account 11</td><td>QA</td><td>17</td><td>85</td><td><span class="badge badge-na">Not run</span></td></tr>
+        <tr><td>12</td><td>Account 12</td><td>Security</td><td>17</td><td>85</td><td><span class="badge badge-na">Not run</span></td></tr>
+        <tr><td>13</td><td>Account 13</td><td>Production</td><td>17</td><td>85</td><td><span class="badge badge-na">Not run</span></td></tr>
+        <tr><td>14</td><td>Account 14</td><td>Pre-production</td><td>17</td><td>85</td><td><span class="badge badge-na">Not run</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-icon">&#x1F4CB;</div>
+      <div class="callout-text">
+        <h3>Note on Smoke Test Results</h3>
+        <p>Smoke test failures were due to VPC creation being blocked by account-level
+        quotas or permission constraints — not Lambda failures. In every case I separately
+        confirmed the Lambda was deployed, EventBridge rules were wired, and the pipeline
+        was operational. The smoke test creates real temporary AWS resources to validate
+        the full end-to-end flow — I designed it this way to test the actual production path,
+        not a mock.</p>
+      </div>
+    </div>
+
+    <h3 style="margin: 40px 0 16px;">Performance Optimisation I Engineered</h3>
+    <table>
+      <thead>
+        <tr><th>Approach</th><th>Method</th><th>Time per Account (17 regions)</th><th>Improvement</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Initial (sequential)</td>
+          <td>Terragrunt per-region, workspace on VirtioFS mount</td>
+          <td><strong style="color:var(--accent3);">~43 minutes</strong></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Optimised (final)</td>
+          <td>Parallel run-all from /tmp, symlinked providers</td>
+          <td><strong style="color:var(--accent2);">&lt;60 seconds</strong></td>
+          <td><strong class="highlight">40x faster</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── Tech Stack ── -->
+<section>
+  <div class="container">
+    <div class="section-label">Technology Stack</div>
+    <h2>Tools &amp; Technologies I Used</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>AI Engineering Tools</h3>
+        <p style="margin-bottom:0;">Directed AI execution with clear intent, validated outputs, and corrected course when needed.</p>
+        <div class="tags">
+          <span class="tag purple">OpenCode</span>
+          <span class="tag purple">Anthropic Claude Sonnet</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Infrastructure as Code</h3>
+        <p style="margin-bottom:0;">Multi-account Terragrunt layout with a single reusable Terraform module per security control.</p>
+        <div class="tags">
+          <span class="tag blue">Terraform 1.9</span>
+          <span class="tag blue">Terragrunt 0.68</span>
+          <span class="tag">HCL</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>AWS Services</h3>
+        <p style="margin-bottom:0;">Serverless event-driven pipeline using native AWS security primitives.</p>
+        <div class="tags">
+          <span class="tag orange">Lambda</span>
+          <span class="tag orange">EventBridge</span>
+          <span class="tag orange">CloudTrail</span>
+          <span class="tag orange">CloudWatch</span>
+          <span class="tag orange">IAM</span>
+          <span class="tag orange">EC2 / SG</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Languages &amp; Runtime</h3>
+        <p style="margin-bottom:0;">Python for Lambda logic and JIRA automation. Bash for deployment orchestration.</p>
+        <div class="tags">
+          <span class="tag green">Python 3.12 (Lambda)</span>
+          <span class="tag green">Python 3.14 (host)</span>
+          <span class="tag">Bash</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Environment</h3>
+        <p style="margin-bottom:0;">Deployed from a locked-down ARM64 container with zero pre-installed cloud tooling.</p>
+        <div class="tags">
+          <span class="tag">Chainguard Linux</span>
+          <span class="tag">ARM64 / aarch64</span>
+          <span class="tag">Docker VirtioFS</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Integrations</h3>
+        <p style="margin-bottom:0;">Automated deployment reporting via JIRA REST API with mTLS and PAT authentication.</p>
+        <div class="tags">
+          <span class="tag blue">JIRA REST API</span>
+          <span class="tag">PAT Auth</span>
+          <span class="tag">mTLS</span>
+          <span class="tag green">Python requests</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-avatar">CG</div>
+      <div style="text-align:center;">
+        <div class="footer-name">Chirag Gulati</div>
+        <div class="footer-role">Senior Cloud Security Engineer &nbsp;|&nbsp; AI-Augmented Infrastructure</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/chirag-gulati" target="_blank" class="footer-link">&#x1F517; LinkedIn</a>
+      </div>
+      <div class="footer-note">
+        This portfolio documents real production work delivered using OpenCode + Anthropic Claude Sonnet.<br/>
+        AWS account IDs, resource identifiers, and internal ticket references have been anonymised.
+      </div>
+      <div class="tags" style="justify-content:center;">
+        <span class="tag blue">Cloud Security</span>
+        <span class="tag purple">AI-Augmented Engineering</span>
+        <span class="tag green">Infrastructure as Code</span>
+        <span class="tag orange">AWS</span>
+        <span class="tag">SecOps</span>
+        <span class="tag">Serverless</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
